@@ -3,8 +3,19 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "WaveConfig", menuName = "New WaveConfig")]
 public class WaveConfigSO : ScriptableObject
 {
+    [SerializeField] GameObject[] enemyPrefabs; // Array of enemy prefabs that can be spawned in the wave.
     [SerializeField] Transform pathPrefab;
     [SerializeField] float enemyMoveSpeed = 5f;
+
+    public int GetEnemyCount()
+    {
+        return enemyPrefabs.Length; // Return the number of enemy prefabs in the enemyPrefabs array.
+    }
+
+    public GameObject GetEnemyPrefab(int index)
+    {
+        return enemyPrefabs[index]; // Return the enemy prefab at the specified index in the enemyPrefabs array.
+    }
 
     public Transform GetStartingWaypoint()
     {
@@ -27,4 +38,5 @@ public class WaveConfigSO : ScriptableObject
 
         return waypoints;
     }
+
 }
