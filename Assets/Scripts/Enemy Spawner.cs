@@ -1,25 +1,35 @@
 using UnityEngine;
+using System.Collections;
 
 public class EnemySpawner : MonoBehaviour
 {
-    [SerializeField] WaveConfigSO currentWave;
+    [Header("Enemy Wave Config")]
+    [SerializeField] WaveConfigSO[] waveConfigs;
+    [SerializeField] float timeBetweenWaves = 1f; // Time to wait between waves.
+    WaveConfigSO currentWave;
 
     void Start()
     {
-        SpawnEnemies();
+        StartCoroutine(SpawnEnemies());
     }
 
-    void SpawnEnemies()
+    IEnumerator SpawnEnemies()
     {
-        for (int i = 0; i < currentWave.GetEnemyCount(); i++)
+        foreach (WaveConfigSO wave in waveConfigs)
         {
-            Instantiate(
-                currentWave.GetEnemyPrefab(i),
-                currentWave.GetStartingWaypoint().position,
-                Quaternion.identity,
-                transform);
-        }
+            currentWave = wave; // Set the current wave to the wave being processed.
+            for (int i = 0; i < currentWave.GetEnemyCount(); i++)
+            {
+                Instantiate(
+                    currentWave.GetEnemyPrefab(i),
+                    currentWave.GetStartingWaypoint().position,
+                    Quaternion.identity,
+                    transform);
 
+                yield return new WaitForSeconds(currentWave.GetRandomEnemySpawnTime()); // Wait for a random spawn time before spawning the next enemy.
+            }
+            yield return new WaitForSeconds(timeBetweenWaves);
+        }
     }
 
     public WaveConfigSO GetCurrentWave()

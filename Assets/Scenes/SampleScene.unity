@@ -307,7 +307,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ba4c7cd256a139c42a0684561d8abbaf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemySpawner
-  currentWave: {fileID: 11400000, guid: d368a4c5892217f4bb59f64fe514cf87, type: 2}
+  waveConfigs:
+  - {fileID: 11400000, guid: d368a4c5892217f4bb59f64fe514cf87, type: 2}
+  - {fileID: 11400000, guid: ceaaf1f876541d14d9cf8499e0b25e0f, type: 2}
+  timeBetweenWaves: 2.5
 --- !u!4 &2139501346
 Transform:
   m_ObjectHideFlags: 0

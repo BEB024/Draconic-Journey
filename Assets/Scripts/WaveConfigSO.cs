@@ -6,6 +6,9 @@ public class WaveConfigSO : ScriptableObject
     [SerializeField] GameObject[] enemyPrefabs; // Array of enemy prefabs that can be spawned in the wave.
     [SerializeField] Transform pathPrefab;
     [SerializeField] float enemyMoveSpeed = 5f;
+    [SerializeField] float timeBetweenSpawns = 1f;
+    [SerializeField] float spawnRandomFactor = 0.3f; // Random factor to add variability to the spawn timing of enemies.
+    [SerializeField] float minSpawnDelay = 0.2f; // Minimum delay between enemy spawns to prevent too rapid or negative spawning.
 
     public int GetEnemyCount()
     {
@@ -37,6 +40,16 @@ public class WaveConfigSO : ScriptableObject
         }
 
         return waypoints;
+    }
+
+    public float GetRandomEnemySpawnTime()
+    {
+        float spawnTime = Random.Range(timeBetweenSpawns - spawnRandomFactor, 
+            timeBetweenSpawns + spawnRandomFactor);
+
+        spawnTime = Mathf.Clamp(spawnTime, minSpawnDelay, float.MaxValue); // Clamp the spawn time to ensure it doesn't go below the minimum spawn delay.
+    
+        return spawnTime; // Return the calculated random spawn time for enemies.
     }
 
 }
