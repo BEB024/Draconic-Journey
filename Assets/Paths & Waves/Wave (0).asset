@@ -17,7 +17,7 @@ MonoBehaviour:
   - {fileID: 8883895875632034757, guid: 1238784c0de890a43921f9dcde3a7fde, type: 3}
   - {fileID: 8883895875632034757, guid: 1238784c0de890a43921f9dcde3a7fde, type: 3}
   pathPrefab: {fileID: 656412471510099673, guid: 94e1b949f70c0884f978b9b2db3a170b, type: 3}
-  enemyMoveSpeed: 7.5
+  enemyMoveSpeed: 10
   timeBetweenSpawns: 1
   spawnRandomFactor: 0.3
   minSpawnDelay: 0.2
