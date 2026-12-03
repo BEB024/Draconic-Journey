@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5976640119410061562}
   - component: {fileID: 9170720208879269204}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Sprite
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -104,7 +104,7 @@ GameObject:
   - component: {fileID: 2937782421908869815}
   - component: {fileID: 856231156765652433}
   - component: {fileID: -1999115122252049440}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Player
   m_TagString: Untagged
   m_Icon: {fileID: 0}
