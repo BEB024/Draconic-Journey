@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -10,7 +11,9 @@ public class PlayerController : MonoBehaviour
     [SerializeField] float topBoundPadding;
     [SerializeField] float bottomBoundPadding;
 
+    Shooter playerShooter;
     InputAction moveAction;
+    InputAction fireAction;
 
     Vector3 moveVector;
     Vector3 minBounds;
@@ -18,7 +21,10 @@ public class PlayerController : MonoBehaviour
 
     void Start()
     {
+        playerShooter = GetComponent<Shooter>();
+
         moveAction =  InputSystem.actions.FindAction("Move");
+        fireAction = InputSystem.actions.FindAction("Fire");
 
         InitBounds();
     }
@@ -26,6 +32,7 @@ public class PlayerController : MonoBehaviour
     void Update()
     {
         MovePlayer();
+        FireShooter();
     }
 
     void InitBounds()
@@ -46,5 +53,10 @@ public class PlayerController : MonoBehaviour
         newPos.y = Mathf.Clamp(newPos.y, minBounds.y + bottomBoundPadding, maxBounds.y - topBoundPadding);
 
         transform.position = newPos;
+    }
+
+    void FireShooter()
+    {
+        playerShooter.isFiring = fireAction.IsPressed(); // Set the isFiring property of the Shooter component based on the fire action's state
     }
 }
