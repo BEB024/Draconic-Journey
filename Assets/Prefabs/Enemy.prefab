@@ -269,6 +269,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
   health: 10
+  hitParticles: {fileID: 1741606817006484019, guid: 185b0cc47edb9f640bfda1757030ff80, type: 3}
 --- !u!114 &9011622569983570802
 MonoBehaviour:
   m_ObjectHideFlags: 0

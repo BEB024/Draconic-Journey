@@ -3,26 +3,35 @@ using UnityEngine;
 public class Health : MonoBehaviour
 {
     [SerializeField] int health = 50;
+    [SerializeField] ParticleSystem hitParticles;
 
-    void OnTriggerEnter2D(Collider2D other)
+    void OnTriggerEnter2D(Collider2D other) // This method is called when another collider enters the trigger collider attached to the object. It checks if the other collider has a DamageDealer component, and if so, it takes damage, plays hit particles, and calls the Hit() method on the DamageDealer.
     {
-        // Check if we hit a damage dealer
-
         DamageDealer damageDealer = other.GetComponent<DamageDealer>();
 
         if (damageDealer != null)
         {
             TakeDamage(damageDealer.GetDamage());
+            PlayHitParticles();
             damageDealer.Hit();
         }
     }
 
-    void TakeDamage(int damage) // If health is less than or equal to 0, destroy the game object
+    void TakeDamage(int damage)
     {
         health -= damage;
         if (health <= 0)
         {
             Destroy(gameObject);
+        }
+    }
+
+    void PlayHitParticles() // This method is responsible for playing the hit particles when the object takes damage. It checks if the hitParticles variable is not null, and if so, it instantiates the particle system at the object's position and destroys it after its duration plus its start lifetime.
+    {
+        if (hitParticles != null)
+        {
+            ParticleSystem particles = Instantiate(hitParticles, transform.position, Quaternion.identity);
+            Destroy(particles, particles.main.duration + particles.main.startLifetime.constantMax);
         }
     }
 }
