@@ -5,6 +5,7 @@ public class CameraShake : MonoBehaviour
 {
     [SerializeField] float shakeDuration = 0.5f;
     [SerializeField] float shakeMagnitude = 0.5f;
+    [SerializeField] float shakePlayer = 5f;
 
     Vector3 initialPosition;
 
@@ -13,36 +14,38 @@ public class CameraShake : MonoBehaviour
         initialPosition = transform.position;
     }
 
-    public void Play()
+    public void Play(bool isPlayer)
     {
-        StartCoroutine(ShakeCamera());
-    }
-
-    public void PlayPlayer()
-    {
-        StartCoroutine(ShakePlayer());
-    }
-
-    IEnumerator ShakeCamera()
-    {
-        float timeElapsed = 0;
-        while (timeElapsed < shakeDuration)
+        if (isPlayer)
         {
-            transform.position = initialPosition + (Vector3)Random.insideUnitCircle * shakeMagnitude;
-            timeElapsed += Time.deltaTime;
-            yield return new WaitForEndOfFrame();
+            StartCoroutine(ShakeCamera(true));
         }
-        transform.position = initialPosition;
+        else
+        {
+            StartCoroutine(ShakeCamera(false));
+        }
     }
 
-    IEnumerator ShakePlayer()
+    IEnumerator ShakeCamera(bool isPlayer)
     {
         float timeElapsed = 0;
-        while (timeElapsed < shakeDuration)
+        if (isPlayer)
         {
-            transform.position = initialPosition + (Vector3)Random.insideUnitCircle * shakeMagnitude * 2;
-            timeElapsed += Time.deltaTime;
-            yield return new WaitForEndOfFrame();
+            while (timeElapsed < shakeDuration * shakePlayer)
+            {
+                transform.position = initialPosition + (Vector3)Random.insideUnitCircle * shakeMagnitude * shakePlayer;
+                timeElapsed += Time.deltaTime;
+                yield return new WaitForEndOfFrame();
+            }
+        }
+        else
+        {
+            while (timeElapsed < shakeDuration)
+            {
+                transform.position = initialPosition + (Vector3)Random.insideUnitCircle * shakeMagnitude;
+                timeElapsed += Time.deltaTime;
+                yield return new WaitForEndOfFrame();
+            }
         }
         transform.position = initialPosition;
     }
