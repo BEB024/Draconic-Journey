@@ -2,6 +2,9 @@ using UnityEngine;
 
 public class Health : MonoBehaviour
 {
+    [SerializeField] bool isPlayer;
+    [SerializeField] int scoreValue = 50;
+
     [SerializeField] int health = 50;
     [SerializeField] ParticleSystem hitParticles;
 
@@ -10,10 +13,13 @@ public class Health : MonoBehaviour
 
     AudioManager audioManager;
 
+    ScoreKeeper scoreKeeper;
+
     void Start()
     {
         cameraShake = Camera.main.GetComponent<CameraShake>();
         audioManager = FindFirstObjectByType<AudioManager>();
+        scoreKeeper = FindFirstObjectByType<ScoreKeeper>();
     }
 
     void OnTriggerEnter2D(Collider2D other) // This method is called when another collider enters the trigger collider attached to the object. It checks if the other collider has a DamageDealer component, and if so, it takes damage, plays hit particles, and calls the Hit() method on the DamageDealer.
@@ -47,11 +53,21 @@ public class Health : MonoBehaviour
         health -= damage;
         if (health <= 0)
         {
-            Destroy(gameObject);
+            Die();
         }
     }
 
-    void PlayHitParticles() // This method is responsible for playing the hit particles when the object takes damage. It checks if the hitParticles variable is not null, and if so, it instantiates the particle system at the object's position and destroys it after its duration plus its start lifetime.
+    void Die()
+    {
+        if (!isPlayer)
+        {
+            scoreKeeper.ModifyScore(scoreValue);
+        }
+        Destroy(gameObject);
+    }
+
+
+        void PlayHitParticles() // This method is responsible for playing the hit particles when the object takes damage. It checks if the hitParticles variable is not null, and if so, it instantiates the particle system at the object's position and destroys it after its duration plus its start lifetime.
     {
         if (hitParticles != null)
         {
