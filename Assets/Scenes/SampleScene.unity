@@ -1285,6 +1285,7 @@ GameObject:
   - component: {fileID: 2070748035}
   - component: {fileID: 2070748034}
   - component: {fileID: 2070748033}
+  - component: {fileID: 2070748037}
   m_Layer: 5
   m_Name: Canvas
   m_TagString: Untagged
@@ -1376,6 +1377,21 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0}
+--- !u!114 &2070748037
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2070748032}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f185b5e7396a75f45925efe5ef31bb53, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UIUpdater
+  healthSlider: {fileID: 1313167521}
+  playerHealth: {fileID: 6543857878074441587}
+  scoreText: {fileID: 1870880845}
 --- !u!1 &2139501344
 GameObject:
   m_ObjectHideFlags: 0
@@ -1503,6 +1519,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 6ac54ddb5128adf44ac93255bf9c8c75, type: 3}
+--- !u!114 &6543857878074441587 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 856231156765652433, guid: 6ac54ddb5128adf44ac93255bf9c8c75, type: 3}
+  m_PrefabInstance: {fileID: 6543857878074441586}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d4124e1ef47f80c44961eeb03d70cedf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Health
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

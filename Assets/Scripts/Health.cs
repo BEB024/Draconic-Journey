@@ -66,8 +66,7 @@ public class Health : MonoBehaviour
         Destroy(gameObject);
     }
 
-
-        void PlayHitParticles() // This method is responsible for playing the hit particles when the object takes damage. It checks if the hitParticles variable is not null, and if so, it instantiates the particle system at the object's position and destroys it after its duration plus its start lifetime.
+    void PlayHitParticles() // This method is responsible for playing the hit particles when the object takes damage. It checks if the hitParticles variable is not null, and if so, it instantiates the particle system at the object's position and destroys it after its duration plus its start lifetime.
     {
         if (hitParticles != null)
         {
@@ -75,4 +74,10 @@ public class Health : MonoBehaviour
             Destroy(particles, particles.main.duration + particles.main.startLifetime.constantMax);
         }
     }
+
+    public int GetHealth()
+    {
+        return health;
+    }
+
 }
