@@ -21,11 +21,6 @@ public class Shooter : MonoBehaviour
     void Start()
     {
         audioManager = FindFirstObjectByType<AudioManager>();
-
-        if (useAI)
-        {
-            isFiring = true;
-        }
     }
 
     void Update()
@@ -35,11 +30,11 @@ public class Shooter : MonoBehaviour
 
     void Fire()
     {
-        if (isFiring && fireCoroutine == null)
+        if ((isFiring || useAI) && fireCoroutine == null)
         {
             fireCoroutine = StartCoroutine(FireContinuously());
         }
-        else if (!isFiring && fireCoroutine != null)
+        else if (!isFiring && !useAI && fireCoroutine != null)
         {
             StopCoroutine(fireCoroutine);
             fireCoroutine = null;

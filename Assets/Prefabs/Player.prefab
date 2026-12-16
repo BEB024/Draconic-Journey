@@ -108,7 +108,7 @@ GameObject:
   - component: {fileID: 6593392296759626726}
   m_Layer: 6
   m_Name: Player
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -204,7 +204,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 585db3e6ca89502498502b7927e02fe4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
-  moveSpeed: 10
+  moveSpeed: 15
   lefftBoundPadding: 1
   rightBoundPadding: 1
   topBoundPadding: 1
@@ -221,6 +221,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d4124e1ef47f80c44961eeb03d70cedf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
+  isPlayer: 1
+  scoreValue: 50
   health: 100
   hitParticles: {fileID: 1741606817006484019, guid: 185b0cc47edb9f640bfda1757030ff80, type: 3}
   applyCameraShake: 1
@@ -237,6 +239,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DamageDealer
   damage: 20
+  destroyOnHit: 0
 --- !u!114 &6593392296759626726
 MonoBehaviour:
   m_ObjectHideFlags: 0

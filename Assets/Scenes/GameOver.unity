@@ -381,6 +381,74 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: e9b4055c22e71b440bcbc4756f51b7f2, type: 3}
+--- !u!1001 &663258055
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 2763292665710286711, guid: c3999208d42a53e469f68461345ba98c, type: 3}
+      propertyPath: m_Name
+      value: Level Manager
+      objectReference: {fileID: 0}
+    - target: {fileID: 3431007545949603982, guid: c3999208d42a53e469f68461345ba98c, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 127.48994
+      objectReference: {fileID: 0}
+    - target: {fileID: 3431007545949603982, guid: c3999208d42a53e469f68461345ba98c, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 202.6257
+      objectReference: {fileID: 0}
+    - target: {fileID: 3431007545949603982, guid: c3999208d42a53e469f68461345ba98c, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3431007545949603982, guid: c3999208d42a53e469f68461345ba98c, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3431007545949603982, guid: c3999208d42a53e469f68461345ba98c, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3431007545949603982, guid: c3999208d42a53e469f68461345ba98c, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3431007545949603982, guid: c3999208d42a53e469f68461345ba98c, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3431007545949603982, guid: c3999208d42a53e469f68461345ba98c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3431007545949603982, guid: c3999208d42a53e469f68461345ba98c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3431007545949603982, guid: c3999208d42a53e469f68461345ba98c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: c3999208d42a53e469f68461345ba98c, type: 3}
+--- !u!114 &663258056 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2392643127949654593, guid: c3999208d42a53e469f68461345ba98c, type: 3}
+  m_PrefabInstance: {fileID: 663258055}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 528d2ddd2e178b24e9e2273c5d7064b3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LevelManager
 --- !u!1 &711027278
 GameObject:
   m_ObjectHideFlags: 0
@@ -600,7 +668,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 779533536}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 663258056}
+        m_TargetAssemblyTypeName: LevelManager, Assembly-CSharp
+        m_MethodName: LoadMainMenu
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &779533536
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -721,7 +801,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 962845463}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 663258056}
+        m_TargetAssemblyTypeName: LevelManager, Assembly-CSharp
+        m_MethodName: LoadGame
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &962845463
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1768,3 +1860,4 @@ SceneRoots:
   - {fileID: 405785415}
   - {fileID: 1055961541}
   - {fileID: 1355872619}
+  - {fileID: 663258055}

@@ -268,6 +268,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d4124e1ef47f80c44961eeb03d70cedf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
+  isPlayer: 0
+  scoreValue: 50
   health: 10
   hitParticles: {fileID: 1741606817006484019, guid: 185b0cc47edb9f640bfda1757030ff80, type: 3}
   applyCameraShake: 1
@@ -284,3 +286,4 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DamageDealer
   damage: 10
+  destroyOnHit: 0

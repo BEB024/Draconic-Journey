@@ -12,14 +12,15 @@ public class Health : MonoBehaviour
     CameraShake cameraShake;
 
     AudioManager audioManager;
-
     ScoreKeeper scoreKeeper;
+    LevelManager levelManager;
 
     void Start()
     {
         cameraShake = Camera.main.GetComponent<CameraShake>();
         audioManager = FindFirstObjectByType<AudioManager>();
         scoreKeeper = FindFirstObjectByType<ScoreKeeper>();
+        levelManager = FindFirstObjectByType<LevelManager>();
     }
 
     void OnTriggerEnter2D(Collider2D other) // This method is called when another collider enters the trigger collider attached to the object. It checks if the other collider has a DamageDealer component, and if so, it takes damage, plays hit particles, and calls the Hit() method on the DamageDealer.
@@ -59,10 +60,16 @@ public class Health : MonoBehaviour
 
     void Die()
     {
-        if (!isPlayer)
+        if (isPlayer)
+        {
+            Debug.Log("Player is dead, loading Game Over scene.");
+            levelManager.LoadGameOver();
+        }
+        else
         {
             scoreKeeper.ModifyScore(scoreValue);
         }
+
         Destroy(gameObject);
     }
 
