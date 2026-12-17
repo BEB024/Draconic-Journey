@@ -10,6 +10,28 @@ public class AudioManager : MonoBehaviour
     [SerializeField] AudioClip damageClip;
     [SerializeField][Range(0, 1)] float damageVolume = 1f;
 
+    public static AudioManager instance;
+
+    void Awake()
+    {
+        ManageSingleton();
+    }
+
+    void ManageSingleton() // Ensures that only one instance of AudioManager exists
+    {
+        if (instance != null)
+        {
+            gameObject.SetActive(false); // Deactivate the duplicate instance
+            Destroy(gameObject);
+        }
+        else
+        {
+            instance = this;
+            DontDestroyOnLoad(gameObject); // Persist this instance across scenes
+        }
+    }
+
+
     public void PlayShootingSFX()
     {
         PlayAudioClip(shootingClip, shootingVolume);
