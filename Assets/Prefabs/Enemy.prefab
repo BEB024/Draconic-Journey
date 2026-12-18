@@ -270,7 +270,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Health
   isPlayer: 0
   scoreValue: 50
-  health: 10
+  health: 50
   hitParticles: {fileID: 1741606817006484019, guid: 185b0cc47edb9f640bfda1757030ff80, type: 3}
   applyCameraShake: 1
 --- !u!114 &9011622569983570802

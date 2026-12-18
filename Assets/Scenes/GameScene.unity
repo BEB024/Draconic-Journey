@@ -951,7 +951,7 @@ MonoBehaviour:
   m_ScaleFactor: 1
   m_ReferenceResolution: {x: 1080, y: 1920}
   m_ScreenMatchMode: 0
-  m_MatchWidthOrHeight: 0
+  m_MatchWidthOrHeight: 0.6
   m_PhysicalUnit: 3
   m_FallbackScreenDPI: 96
   m_DefaultSpriteDPI: 96
@@ -1048,6 +1048,8 @@ MonoBehaviour:
   waveConfigs:
   - {fileID: 11400000, guid: d368a4c5892217f4bb59f64fe514cf87, type: 2}
   - {fileID: 11400000, guid: ceaaf1f876541d14d9cf8499e0b25e0f, type: 2}
+  - {fileID: 11400000, guid: 482d4502637753341a3d91598bb12377, type: 2}
+  - {fileID: 11400000, guid: 407b324711752354cb0a158cbe3eefb3, type: 2}
   timeBetweenWaves: 1
   isLooping: 1
   loopStopper: 10

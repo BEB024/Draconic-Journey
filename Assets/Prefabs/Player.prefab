@@ -204,11 +204,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 585db3e6ca89502498502b7927e02fe4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
-  moveSpeed: 15
+  moveSpeed: 10
   lefftBoundPadding: 1
   rightBoundPadding: 1
-  topBoundPadding: 1
-  bottomBoundPadding: 1
+  topBoundPadding: 7
+  bottomBoundPadding: 2
 --- !u!114 &856231156765652433
 MonoBehaviour:
   m_ObjectHideFlags: 0
